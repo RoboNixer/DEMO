@@ -1,0 +1,24 @@
+name: scroll recordings
+on:
+  push:
+    branches: [site-screenshots]
+    paths: ["shots/rec.py", "shots/rec_sites.txt", ".github/workflows/rec.yml"]
+permissions:
+  contents: write
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright imageio-ffmpeg && (test -x /usr/bin/google-chrome || python -m playwright install --with-deps chromium)
+      - run: |
+          git config user.name "site-screenshots"
+          git config user.email "noreply@anthropic.com"
+          REC_PUSH=1 python shots/rec.py
+      - run: |
+          git add shots/rec
+          git commit -m "Add scroll recordings [skip ci]" || echo "nothing to commit"
+          git push
