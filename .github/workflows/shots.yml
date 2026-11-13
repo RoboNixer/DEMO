@@ -2,7 +2,7 @@ name: site screenshots
 on:
   push:
     branches: [site-screenshots]
-    paths: ['shots/urls.txt', 'shots/capture.mjs', '.github/workflows/shots.yml']
+    paths: ["shots/urls2.txt", "shots/capture.mjs", ".github/workflows/shots.yml"]
 permissions:
   contents: write
 jobs:
@@ -18,6 +18,6 @@ jobs:
       - run: |
           git config user.name "site-screenshots"
           git config user.email "noreply@anthropic.com"
-          git add shots/out
+          git add shots
           git commit -m "Add site screenshots [skip ci]" || echo "nothing to commit"
           git push
