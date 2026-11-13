@@ -1,6 +1,1 @@
-mexcantina https://mex-cantina.surge.sh
-atlinox https://atl-inox.surge.sh
 panino https://madeinpanino.com
-dalmatino https://pizzeria-dalmatino.surge.sh
-nomu https://nomu-restaurant.com
-dvijelipe https://dvijelipe.com
