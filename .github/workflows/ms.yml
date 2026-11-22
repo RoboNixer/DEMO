@@ -18,7 +18,7 @@ jobs:
       - run: |
           git config user.name "site-screenshots"
           git config user.email "noreply@anthropic.com"
-          git add shots/ms
+          git add shots/ms_hi
           git commit -m "Add hero media frames [skip ci]" || echo "nothing to commit"
           git pull --rebase origin site-screenshots
           git push
