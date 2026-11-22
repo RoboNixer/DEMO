@@ -1,0 +1,24 @@
+name: hero media frames
+on:
+  push:
+    branches: [site-screenshots]
+    paths: ["shots/ms.py", "shots/ms_list.txt", ".github/workflows/ms.yml"]
+permissions:
+  contents: write
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q imageio-ffmpeg
+      - run: python shots/ms.py
+      - run: |
+          git config user.name "site-screenshots"
+          git config user.email "noreply@anthropic.com"
+          git add shots/ms
+          git commit -m "Add hero media frames [skip ci]" || echo "nothing to commit"
+          git pull --rebase origin site-screenshots
+          git push
