@@ -1,0 +1,287 @@
+{
+ "note": "Order matters: the nightly job walks through both lists and starts over at the end. Never add DT8NgodCGYL (excluded by the owner).",
+ "slots": {
+  "web": [
+   "08:30",
+   "10:00",
+   "11:30",
+   "13:00",
+   "14:30",
+   "16:00",
+   "21:00"
+  ],
+  "talk": [
+   "18:00",
+   "19:00",
+   "20:00"
+  ]
+ },
+ "captions": {
+  "kliknuo": [
+   "Koju bi ti kliknuo? DM ili itjure.com #website",
+   "Koju bi ti kliknuo? DM ili itjure.com #webdesign",
+   "Koju bi ti kliknuo? DM ili itjure.com #website #itjure"
+  ],
+  "web": [
+   "Pošalji WEB u DM ili itjure.com #website",
+   "Trebaš WEB STRANICU? Pošalji WEB u DM ili itjure.com #webdesign",
+   "Pošalji WEB u DM ili itjure.com #webdesign #website"
+  ]
+ },
+ "web": [
+  {
+   "file": "kliknuo_01.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 11.156
+  },
+  {
+   "file": "web_01.mp4",
+   "kind": "web",
+   "cover_ms": 2700,
+   "dur": 12.299
+  },
+  {
+   "file": "kliknuo_02.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 10.466
+  },
+  {
+   "file": "web_02.mp4",
+   "kind": "web",
+   "cover_ms": 2700,
+   "dur": 12.299
+  },
+  {
+   "file": "kliknuo_03.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 11.156
+  },
+  {
+   "file": "web_03.mp4",
+   "kind": "web",
+   "cover_ms": 2700,
+   "dur": 12.299
+  },
+  {
+   "file": "kliknuo_04.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 10.466
+  },
+  {
+   "file": "web_04.mp4",
+   "kind": "web",
+   "cover_ms": 2700,
+   "dur": 12.299
+  },
+  {
+   "file": "kliknuo_05.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 11.156
+  },
+  {
+   "file": "web_05.mp4",
+   "kind": "web",
+   "cover_ms": 2700,
+   "dur": 12.299
+  },
+  {
+   "file": "kliknuo_06.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 10.466
+  },
+  {
+   "file": "web_06.mp4",
+   "kind": "web",
+   "cover_ms": 2700,
+   "dur": 12.299
+  },
+  {
+   "file": "kliknuo_07.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 11.156
+  },
+  {
+   "file": "web_07.mp4",
+   "kind": "web",
+   "cover_ms": 2900,
+   "dur": 12.927
+  },
+  {
+   "file": "kliknuo_08.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 10.466
+  },
+  {
+   "file": "web_08.mp4",
+   "kind": "web",
+   "cover_ms": 2900,
+   "dur": 12.927
+  },
+  {
+   "file": "kliknuo_09.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 11.156
+  },
+  {
+   "file": "web_09.mp4",
+   "kind": "web",
+   "cover_ms": 2900,
+   "dur": 12.927
+  },
+  {
+   "file": "kliknuo_10.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 10.466
+  },
+  {
+   "file": "web_10.mp4",
+   "kind": "web",
+   "cover_ms": 2900,
+   "dur": 12.927
+  },
+  {
+   "file": "kliknuo_11.mp4",
+   "kind": "kliknuo",
+   "cover_ms": 1000,
+   "dur": 11.156
+  }
+ ],
+ "talk": [
+  {
+   "code": "DUBScl3iDPG",
+   "views": "472K",
+   "caption": "Treba vam stranica - itjure.com #balkan #croatia #iphone",
+   "cover_ms": 500,
+   "dur": 16.399
+  },
+  {
+   "code": "DWe9nj2CGhw",
+   "views": "408K",
+   "caption": "Itjure.com #balkan #ai #school #reels",
+   "cover_ms": 500,
+   "dur": 35.299
+  },
+  {
+   "code": "DUTkqgrEv3X",
+   "views": "378K",
+   "caption": "Treba vam STRANICA - itjure.com 😁#iphone #iphonetips",
+   "cover_ms": 500,
+   "dur": 13.566
+  },
+  {
+   "code": "DT7_a4OCNOS",
+   "views": "254K",
+   "caption": "Stranica - itjure.com 😁#balkan #croatia #hrvatska #iphone",
+   "cover_ms": 500,
+   "dur": 7.666
+  },
+  {
+   "code": "DUgwD6gk0qt",
+   "views": "243K",
+   "caption": "Pogledajte itjure.com 😁#phone #iphone #battery #iphonetips",
+   "cover_ms": 500,
+   "dur": 12.532
+  },
+  {
+   "code": "DV60T4Pk6vK",
+   "views": "230K",
+   "caption": "Website - itjure.com 😁 #balkan #airpods #rumors #apple",
+   "cover_ms": 500,
+   "dur": 25.066
+  },
+  {
+   "code": "DTr86EgiEgR",
+   "views": "227K",
+   "caption": "Itjure.com . #balkan #hack #privacy #internet #croatia",
+   "cover_ms": 500,
+   "dur": 28.199
+  },
+  {
+   "code": "DURW3JwCMyn",
+   "views": "218K",
+   "caption": "Treba vam STRANICA - itjure.com 😁#iphone #iphonetips",
+   "cover_ms": 500,
+   "dur": 13.099
+  },
+  {
+   "code": "DVRcNfLE8mK",
+   "views": "189K",
+   "caption": "WEB stranica? - itjure.com #phone #iphone #iphonetips",
+   "cover_ms": 500,
+   "dur": 23.932
+  },
+  {
+   "code": "DUVMRZ_DdNr",
+   "views": "171K",
+   "caption": "Nemate STRANICU? - itjure.com 😁#iphone #iphonetips #iphonetricks #balkan #reels",
+   "cover_ms": 500,
+   "dur": 16.632
+  },
+  {
+   "code": "DWew5ffCFK_",
+   "views": "170K",
+   "caption": "Website? - itjure.com #balkan #ai #school #ppt #help",
+   "cover_ms": 500,
+   "dur": 35.299
+  },
+  {
+   "code": "DVzT5SKE3lO",
+   "views": "162K",
+   "caption": "Itjure.com 😁#iphone #iphonetips #volume #apple #balkan",
+   "cover_ms": 500,
+   "dur": 13.566
+  },
+  {
+   "code": "DT8cDDKCOla",
+   "views": "124K",
+   "caption": "Pogledajte - itjure.com 😁#balkan #hrvatska #croatia #iphone #freeze #iphonetips",
+   "cover_ms": 500,
+   "dur": 13.099
+  },
+  {
+   "code": "DTx129eCDIi",
+   "views": "118K",
+   "caption": "Treba vam stranica - DM ili itjure.com #balkan #croatia #hrvatska #hack #secret #tech #tips #iphonetips #techtips #tipsandtricks #reels",
+   "cover_ms": 500,
+   "dur": 28.199
+  },
+  {
+   "code": "DVoyheyk1N3",
+   "views": "109K",
+   "caption": "Web stranica? - DM ili itjure.com 😄 #hidden #secretmessage #message #balkan",
+   "cover_ms": 500,
+   "dur": 28.232
+  },
+  {
+   "code": "DT0sK9GiIrV",
+   "views": "105K",
+   "caption": "Profesionalna stranica? - DM ili itjure.com 😁 #balkan #croatia #hrvatska #iphone #iphonetips #tips #reels",
+   "cover_ms": 500,
+   "dur": 17.532
+  },
+  {
+   "code": "DXmxy3TCJGM",
+   "views": "101K",
+   "caption": "Itjure.com #balkan #ai #help",
+   "cover_ms": 500,
+   "dur": 16.899
+  },
+  {
+   "code": "DY7xmVcogLt",
+   "views": "100K",
+   "caption": "Više nikad ne zaboravljaj sa - Memopai.com #balkan #reels #ai #photos #4k",
+   "cover_ms": 500,
+   "dur": 6.999
+  }
+ ]
+}
