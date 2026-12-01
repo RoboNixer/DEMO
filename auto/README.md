@@ -1,33 +1,41 @@
-# Nightly trial reels for Instagram @itjure
+# Trial reels for Instagram @itjure – nightly job
 
-A scheduled Claude task runs every night and keeps the next days filled with **ten Instagram trial reels per day**, scheduled through Metricool (brand id `7987244`, timezone Europe/Zagreb):
+A scheduled Claude task runs every night and keeps the next days filled with Instagram **trial reels**, scheduled through Metricool (brand id `7987244`, timezone Europe/Zagreb).
 
-| Slot (Zagreb) | What |
-|---|---|
-| 08:30, 10:00, 11:30, 13:00, 14:30, 16:00, 21:00 | website reels from `auto/web/` (concept sites, two formats: "Koju bi ti kliknuo?" and "Pošalji WEB") |
-| 18:00, 19:00, 20:00 | the owner's own reels with 100K+ views from `auto/talk/`, most viewed first, then from the top again |
+## The plan (since 1 Dec 2026)
 
-Every time a reel is used it gets a new cut (framing, colour, grain, first/last frames, new export) so it is not the same file twice. Nothing is retimed and no text or design is changed.
+Metricool is on the Free plan, which publishes at most **20 posts per calendar month**. The plan is therefore five reels a week:
+
+| Day | Time (Zagreb) | What |
+|---|---|---|
+| Thursday | 19:00 | website reel |
+| Friday | 19:00 | one of the owner's own reels |
+| Saturday | 19:00 | website reel |
+| Sunday | 10:00 and 19:00 | website reel, then one of the owner's own reels |
+
+Only the first 20 slots of a month are used; the rest of that month stays empty. The plan and the cap are in `pool.json` (`plan`, `month_cap`). If the Metricool plan is upgraded, change those two values.
+
+Website reels come from `auto/web/` (concept sites, two formats: "Koju bi ti kliknuo?" and "Pošalji WEB"); own reels from `auto/talk/` (the owner's reels with 100K+ views, most viewed first, then from the top again). Every time a reel is used it gets a new cut (framing, colour, grain, first/last frames, new export) so it is not the same file twice. Nothing is retimed and no text or design is changed.
 
 ## Files
 
-- `pool.json` – the two ordered lists, captions, cover frames, slot times. Order matters.
-- `state.json` – where the rotation is (`web_next`, `talk_next`) and the last day that is fully scheduled.
-- `log.md` – one line per scheduled day.
+- `pool.json` – the weekly plan, the monthly cap, the two ordered lists, captions, cover frames. Order matters.
+- `state.json` – where the rotation is (`web_next`, `talk_next`), the last date handled, `month_base` (posts already published in a month outside the plan) and `prefilled` (slots that already hold a post made by hand before the job took over; the job leaves them alone).
+- `log.md` – one line per day the job scheduled.
 - `daily.py` – the driver. Needs only python3, git and ffmpeg.
 - `web/`, `talk/` – the source videos. `talk/` holds the owner's published reels as fetched from his account.
 
 ## What a run does
 
 ```
-python3 auto/daily.py next             # which dates still need their ten reels (keeps today+3 days filled)
-python3 auto/daily.py build DATE       # makes the ten files, pushes them to the throwaway branch `auto-upload`,
+python3 auto/daily.py next             # which dates within today+3 days still have an empty slot
+python3 auto/daily.py build DATE       # makes the files, pushes them to the throwaway branch `auto-upload`,
                                        # checks the public addresses and prints `date:` / `info:` for each post
 #   -> the session creates each post with the Metricool createScheduledPost tool (blogId 7987244)
 python3 auto/daily.py commit DATE      # records the day in state.json/log.md, pushes, empties `auto-upload`
 ```
 
-`build DATE --have 08:30,10:00` skips slots that already have a post (use it after a run that stopped half way).
+`build DATE --have 19:00` skips slots that already have a post (use it after a run that stopped half way).
 `commit DATE --keep` leaves the uploaded files in place (use it if Metricool still shows a raw.githubusercontent.com address for a post instead of its own copy).
 
 ## Rules

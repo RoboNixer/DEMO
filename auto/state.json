@@ -1,5 +1,38 @@
 {
  "scheduled_through": "2026-12-03",
  "web_next": 21,
- "talk_next": 9
+ "talk_next": 9,
+ "month_base": {
+  "2026-12": 4
+ },
+ "month_base_note": "Posts already published in that month outside the weekly plan (four went out on 1 Dec before the plan changed).",
+ "prefilled": [
+  "2026-12-03 19:00",
+  "2026-12-04 19:00",
+  "2026-12-06 10:00",
+  "2026-12-06 19:00",
+  "2026-12-10 19:00",
+  "2026-12-11 19:00",
+  "2026-12-12 19:00",
+  "2026-12-13 10:00",
+  "2026-12-13 19:00",
+  "2026-12-17 19:00",
+  "2026-12-18 19:00",
+  "2026-12-19 19:00",
+  "2026-12-20 10:00",
+  "2026-12-20 19:00",
+  "2026-12-24 19:00",
+  "2027-01-01 19:00",
+  "2027-01-02 19:00",
+  "2027-01-03 10:00",
+  "2027-01-03 19:00",
+  "2027-01-07 19:00",
+  "2027-01-08 19:00",
+  "2027-01-09 19:00",
+  "2027-01-10 10:00",
+  "2027-01-14 19:00",
+  "2027-01-16 19:00",
+  "2027-01-17 10:00"
+ ],
+ "prefilled_note": "Slots that already hold a post in Metricool from before the plan changed (re-dated on 1 Dec 2026); the job leaves them alone."
 }

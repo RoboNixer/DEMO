@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # auto/daily.py - nightly driver for the @itjure Instagram trial reels (see auto/README.md).
 #
-#   python3 auto/daily.py next                 which dates still need their ten reels
+#   python3 auto/daily.py next                 which dates still need reels (the posting plan is in pool.json)
 #   python3 auto/daily.py build DATE [--have HH:MM,HH:MM] [--no-upload]
-#                                              make that day's ten files, upload them, print the posts to schedule
+#                                              make that day's files, upload them, print the posts to schedule
 #   python3 auto/daily.py commit DATE [--keep] record the day as scheduled (after all posts were created)
 #   python3 auto/daily.py blank                empty the public upload branch
 #
@@ -20,6 +20,7 @@ BRANCH = 'site-screenshots'      # where the pool and the state live
 UPBRANCH = 'auto-upload'         # throwaway branch that only carries the current day's files
 BLOG = '7987244'                 # Metricool brand of @itjure
 HORIZON = 3                      # keep today+3 days scheduled, so two failed nights do not leave a gap
+WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 MAX_DAYS = 2                     # at most this many days per run
 MIN_LEAD_MIN = 40                # do not schedule a slot that is closer than this
 WORK = os.environ.get('AUTO_WORK', '/tmp/itjure_auto')
@@ -73,24 +74,55 @@ def media_duration(ff, path):
 # ---------------------------------------------------------------- which days
 
 def today():
-    return datetime.datetime.now(TZ).date()
+    fake = os.environ.get('AUTO_TODAY')          # for tests only
+    return datetime.date.fromisoformat(fake) if fake else datetime.datetime.now(TZ).date()
 
 
-def pending_days(state):
+def plan_slots(pool, d):
+    """[(HH:MM, 'web' | 'talk')] that the weekly plan puts on date d."""
+    return [tuple(x) for x in pool['plan'].get(WEEKDAYS[d.weekday()], [])]
+
+
+def active_slots(state, pool, d):
+    """The plan's slots on date d that fit under the monthly cap.
+
+    Metricool Free publishes only `month_cap` posts per calendar month, so only the first
+    (cap - posts already used outside the plan) slots of a month are used; later ones are left empty."""
+    room = pool.get('month_cap', 20) - state.get('month_base', {}).get(d.strftime('%Y-%m'), 0)
+    rank, out, x = 0, [], d.replace(day=1)
+    while x <= d:
+        for t, group in plan_slots(pool, x):
+            rank += 1
+            if x == d and rank <= room:
+                out.append((t, group))
+        x += datetime.timedelta(days=1)
+    return out
+
+
+def open_slots(state, pool, d):
+    """Active slots that do not already hold a post made before this job took over."""
+    pre = set(state.get('prefilled', []))
+    return [(t, g) for t, g in active_slots(state, pool, d) if '%s %s' % (d.isoformat(), t) not in pre]
+
+
+def pending_days(state, pool):
     through = datetime.date.fromisoformat(state['scheduled_through'])
     start = max(through + datetime.timedelta(days=1), today())
     target = today() + datetime.timedelta(days=HORIZON)
     days, d = [], start
     while d <= target and len(days) < MAX_DAYS:
-        days.append(d)
+        if open_slots(state, pool, d):
+            days.append(d)
         d += datetime.timedelta(days=1)
     return days
 
 
 def cmd_next():
-    state = load('state.json')
-    days = pending_days(state)
-    print('today (Europe/Zagreb): %s   scheduled through: %s' % (today().isoformat(), state['scheduled_through']))
+    state, pool = load('state.json'), load('pool.json')
+    days = pending_days(state, pool)
+    print('today (Europe/Zagreb): %s   last date handled: %s' % (today().isoformat(), state['scheduled_through']))
+    print('plan: ' + '; '.join('%s %s' % (k, ' + '.join(t for t, _ in v)) for k, v in pool['plan'].items() if v)
+          + '   (at most %d posts per calendar month)' % pool.get('month_cap', 20))
     if not days:
         print('NOTHING TO DO')
     else:
@@ -100,22 +132,22 @@ def cmd_next():
 
 # ---------------------------------------------------------------- the day's line-up
 
-def day_lineup(state, pool):
-    """Ten entries in slot order. Website reels and own reels each walk through their own list."""
-    web, talk, slots = pool['web'], pool['talk'], pool['slots']
-    out = []
-    for i, slot in enumerate(slots['web']):
-        c = state['web_next'] + i
-        e = web[c % len(web)]
-        caps = pool['captions'][e['kind']]
-        out.append(dict(slot=slot, kind=e['kind'], src='auto/web/' + e['file'], base=e['file'][:-4],
-                        caption=caps[(c // len(web) + c) % len(caps)], cover=e['cover_ms'], dur=e['dur']))
-    for i, slot in enumerate(slots['talk']):
-        c = state['talk_next'] + i
-        e = talk[c % len(talk)]
-        out.append(dict(slot=slot, kind='talk', src='auto/talk/' + e['code'] + '.mp4', base='talk_' + e['code'],
-                        caption=e['caption'], cover=e.get('cover_ms', 500), dur=e['dur']))
-    out.sort(key=lambda x: x['slot'])
+def day_lineup(state, pool, d):
+    """The open slots of date d in time order. Website reels and own reels each walk through their own list."""
+    web, talk = pool['web'], pool['talk']
+    wi, ti, out = state['web_next'], state['talk_next'], []
+    for slot, group in sorted(open_slots(state, pool, d)):
+        if group == 'web':
+            e = web[wi % len(web)]
+            caps = pool['captions'][e['kind']]
+            out.append(dict(slot=slot, group='web', kind=e['kind'], src='auto/web/' + e['file'], base=e['file'][:-4],
+                            caption=caps[(wi // len(web) + wi) % len(caps)], cover=e['cover_ms'], dur=e['dur']))
+            wi += 1
+        else:
+            e = talk[ti % len(talk)]
+            out.append(dict(slot=slot, group='talk', kind='talk', src='auto/talk/' + e['code'] + '.mp4', base='talk_' + e['code'],
+                            caption=e['caption'], cover=e.get('cover_ms', 500), dur=e['dur']))
+            ti += 1
     return out
 
 
@@ -229,7 +261,7 @@ def cmd_build(args):
     if '--have' in args:
         have = set(t.strip() for t in args[args.index('--have') + 1].split(',') if t.strip())
     state, pool = load('state.json'), load('pool.json')
-    days = pending_days(state)
+    days = pending_days(state, pool)
     if not days or date != days[0].isoformat():
         die('%s is not the next date to schedule (run `next`; expected %s)' % (date, days[0].isoformat() if days else 'nothing'))
     ff = ffmpeg_bin()
@@ -238,7 +270,7 @@ def cmd_build(args):
     now = datetime.datetime.now(TZ)
     d = datetime.date.fromisoformat(date)
     posts, skipped = [], []
-    for e in day_lineup(state, pool):
+    for e in day_lineup(state, pool, d):
         hh, mm = map(int, e['slot'].split(':'))
         when = datetime.datetime(d.year, d.month, d.day, hh, mm, tzinfo=TZ)
         if e['slot'] in have:
@@ -293,12 +325,12 @@ def cmd_commit(args):
         die('usage: commit DATE [--keep]')
     date = args[0]
     state, pool = load('state.json'), load('pool.json')
-    days = pending_days(state)
+    days = pending_days(state, pool)
     if not days or date != days[0].isoformat():
         die('%s is not the date that was being scheduled (expected %s)' % (date, days[0].isoformat() if days else 'nothing'))
-    lineup = day_lineup(state, pool)
-    state['web_next'] += len(pool['slots']['web'])
-    state['talk_next'] += len(pool['slots']['talk'])
+    lineup = day_lineup(state, pool, datetime.date.fromisoformat(date))
+    state['web_next'] += sum(1 for e in lineup if e['group'] == 'web')
+    state['talk_next'] += sum(1 for e in lineup if e['group'] == 'talk')
     state['scheduled_through'] = date
     save('state.json', state)
     with open(os.path.join(HERE, 'log.md'), 'a', encoding='utf-8') as f:

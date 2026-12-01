@@ -1,21 +1,37 @@
 {
  "note": "Order matters: the nightly job walks through both lists and starts over at the end. Never add DT8NgodCGYL (excluded by the owner).",
- "slots": {
-  "web": [
-   "08:30",
-   "10:00",
-   "11:30",
-   "13:00",
-   "14:30",
-   "16:00",
-   "21:00"
+ "plan": {
+  "thu": [
+   [
+    "19:00",
+    "web"
+   ]
   ],
-  "talk": [
-   "18:00",
-   "19:00",
-   "20:00"
+  "fri": [
+   [
+    "19:00",
+    "talk"
+   ]
+  ],
+  "sat": [
+   [
+    "19:00",
+    "web"
+   ]
+  ],
+  "sun": [
+   [
+    "10:00",
+    "web"
+   ],
+   [
+    "19:00",
+    "talk"
+   ]
   ]
  },
+ "month_cap": 20,
+ "plan_note": "Five trial reels a week (web = a website reel, talk = one of the owner's own reels). month_cap is the Metricool Free limit of published posts per calendar month; raise it only if the Metricool plan changes.",
  "captions": {
   "kliknuo": [
    "Koju bi ti kliknuo? DM ili itjure.com #website",
