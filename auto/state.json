@@ -1,11 +1,11 @@
 {
  "scheduled_through": "2026-12-05",
  "web_next": 22,
- "talk_next": 9,
+ "talk_next": 11,
  "month_base": {
-  "2026-12": 6
+  "2026-12": 8
  },
- "month_base_note": "Posts published in that month outside the weekly plan: four on 1 Dec before the plan changed, and two that the owner asked for on 3 Dec.",
+ "month_base_note": "Posts published in that month outside the weekly plan: four on 1 Dec before the plan changed, and two that the owner asked for on 3 Dec, and two more own reels the owner asked for on 6 Dec.",
  "prefilled": [
   "2026-12-03 19:00",
   "2026-12-04 19:00",
